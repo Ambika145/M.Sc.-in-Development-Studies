@@ -7164,3 +7164,187 @@ body .mio_iframe_id iframe {
   min-height: 0 !important;
   max-height: none !important;
 }
+
+
+/* === About the programme: keep faces in frame when the photo is cropped === */
+.programme-overview-campus .programme-overview-img {
+  object-position: center 28%;
+}
+
+/* second photo fills the column under Learn More, level with the first photo */
+@media (min-width: 992px) {
+  .programme-overview-finance {
+    position: relative;
+    min-height: 200px;
+  }
+  .programme-overview-finance .programme-overview-img {
+    position: absolute;
+    inset: 0;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+}
+.programme-overview-finance .programme-overview-img {
+  object-position: center 25%;
+}
+
+/* === Recognitions: identical square cards, paged slider with dots ===
+   --rec-per-view sets how many cards fit one screen; main.js reads the layout. */
+.recognition-section {
+  min-height: 0 !important;
+  padding: 28px 0 30px !important;
+}
+.recognition-container {
+  max-width: 1440px !important;
+}
+.recognition-title {
+  margin-bottom: 14px !important;
+}
+.recognition-grid {
+  --rec-per-view: 5;
+  --rec-gap: 12px;
+  position: relative;
+  justify-content: flex-start !important;
+  gap: var(--rec-gap) !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  /* padding leaves room for the hover scale inside the scroll container */
+  padding: 10px 8px !important;
+  scroll-padding-inline: 8px !important;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.recognition-grid::-webkit-scrollbar {
+  display: none;
+}
+.recognition-grid .rec-card {
+  --rec-size: calc((100% - (var(--rec-per-view) - 1) * var(--rec-gap)) / var(--rec-per-view));
+  flex: 0 0 var(--rec-size) !important;
+  width: var(--rec-size) !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: auto !important;
+  aspect-ratio: 1;
+  padding: 12px !important;
+  background: linear-gradient(135deg, #0d1b73 0%, #4a0093 30%, #6200a3 45%, #6c6dc0 72%, #01c2cb 100%) !important;
+  scroll-snap-align: start !important;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+.recognition-grid .rec-card img {
+  width: 100% !important;
+  height: 100% !important;
+}
+/* official badges already carry the gradient, so they fill the card */
+.recognition-grid .rec-card-badge {
+  padding: 0 !important;
+}
+.recognition-grid .rec-card img {
+  mix-blend-mode: normal !important;
+}
+.recognition-dots {
+  display: flex !important;
+  margin-top: 10px !important;
+}
+.recognition-dots[hidden] {
+  display: none !important;
+}
+@media (max-width: 991px) {
+  .recognition-grid {
+    --rec-per-view: 3;
+  }
+}
+@media (max-width: 575px) {
+  .recognition-grid {
+    --rec-per-view: 2;
+    --rec-gap: 10px;
+  }
+  .recognition-grid .rec-card {
+    border-radius: 16px !important;
+    padding: 8px !important;
+  }
+  .recognition-grid .rec-card-badge {
+    padding: 0 !important;
+  }
+}
+@media (hover: hover) {
+  .recognition-grid .rec-card:hover {
+    transform: scale(1.03);
+    border-color: #7fe3ee !important;
+    box-shadow: 0 10px 20px rgba(26, 35, 126, 0.34) !important;
+    z-index: 3 !important;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .recognition-grid .rec-card {
+    transition: none;
+  }
+}
+
+/* === Faculty: official portraits cropped to matching circles === */
+.faculty-photo-frame .faculty-photo {
+  aspect-ratio: 1;
+  height: auto;
+  object-fit: cover;
+  object-position: center 20%;
+  border-radius: 50%;
+  border: 4px solid transparent;
+  background: linear-gradient(180deg, #00acc1 0%, #7b1fa2 60%, #1a237e 100%) border-box;
+}
+
+/* === Hero: enquiry form sits directly under the image when stacked === */
+@media (max-width: 991px) {
+  .hero-section .hero-main {
+    row-gap: 0 !important;
+  }
+  .hero-section .hero-center {
+    margin-top: 14px !important;
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  .hero-section .hero-right {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+  }
+}
+
+/* === Need to know more: heading, image, copy, CTA when stacked === */
+@media (max-width: 991px) {
+  .know-more-inner {
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0 !important;
+  }
+  .know-more-content {
+    display: contents;
+  }
+  .know-more-title {
+    order: 1;
+    margin: 0 0 18px;
+    text-align: center;
+  }
+  .know-more-media {
+    order: 2;
+    max-width: 600px;
+    margin: 0 auto 20px;
+  }
+  .know-more-lead,
+  .know-more-text {
+    order: 3;
+    text-align: center;
+  }
+  .know-more-lead {
+    margin-bottom: 8px;
+  }
+  .know-more-text {
+    margin-bottom: 22px;
+  }
+  .know-more-cta {
+    order: 4;
+    align-self: center;
+    max-width: 460px !important;
+    min-height: 56px;
+    padding: 18px 16px !important;
+    letter-spacing: 0.04em;
+  }
+}
